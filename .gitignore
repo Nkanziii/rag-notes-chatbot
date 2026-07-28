@@ -3,5 +3,3 @@ notes/
 __pycache__/
 *.pyc
 .env
-chunks.json
-embeddings.npy

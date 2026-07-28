@@ -18,8 +18,8 @@ def chunk_text(text, chunk_size):
 
     return chunks
 
-def find_best_chunk(question, model, all_chunks, embeddings):
-    question_embedding = model.encode(question)
+def find_best_chunk(question_embedding, all_chunks, embeddings):
+
 
     best_score = -1
     best_index = None

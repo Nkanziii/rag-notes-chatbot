@@ -1,0 +1,76 @@
+:root {
+    --bg-primary: #0d1117;
+    --bg-secondary: #161b22;
+    --border-color: #30363d;
+    --text-primary: #e6edf3;
+    --text-secondary: #8b949e;
+    --accent: #7c5cff;
+    --accent-secondary: #5b8cff;
+    --accent-hover: #9370ff;
+}
+
+body {
+    position: relative;
+    overflow-x: hidden;
+    background-color: #f5f0ff;
+    color: var(--text-on-light);
+    font-family: -apple-system, sans-serif;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 60px 20px;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: -20%;
+    left: -10%;
+    width: 140%;
+    height: 140%;
+    background: 
+        radial-gradient(circle at 20% 20%, rgba(124, 92, 255, 0.4), transparent 40%),
+        radial-gradient(circle at 80% 30%, rgba(91, 140, 255, 0.4), transparent 40%),
+        radial-gradient(circle at 50% 80%, rgba(200, 150, 255, 0.3), transparent 40%);
+    filter: blur(60px);
+    z-index: -1;
+}
+
+#question-input {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05));
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 15px;
+    width: 400px;
+    color: var(--text-on-light);
+}
+
+#ask-button {
+    background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 20px;
+    font-size: 15px;
+    cursor: pointer;
+    margin-left: 8px;
+}
+
+#ask-button:hover {
+    background-color: #2ea043;
+}
+
+#answer-output {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05));
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 16px;
+    padding: 24px;
+    margin-top: 24px;
+    line-height: 1.6;
+    color: #2d2438;
+    box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+}

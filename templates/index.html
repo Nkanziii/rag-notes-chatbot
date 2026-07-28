@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+        <title>My Rag Chatbot</title>
+    </head>
+
+    <body>
+        <h1>Ask a question about your notes</h1>
+        <input type="text" id="question-input" placeholder="Type your question...">
+        <button id="ask-button">Ask</button>
+        <p id="answer-output"></p>
+
+        <script>
+document.getElementById("ask-button").addEventListener("click", function() {
+    const question = document.getElementById("question-input").value;
+    
+    document.getElementById("answer-output").innerText = "Thinking..."
+
+    fetch("/ask?question=" + question)
+        .then(response => response.text())
+        .then(answer => {
+            document.getElementById("answer-output").innerText = answer;
+        });
+});
+        </script>
+    </body>
+    
+</html>

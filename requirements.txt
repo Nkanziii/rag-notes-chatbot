@@ -1,0 +1,6 @@
+flask
+sentence-transformers
+pypdf
+numpy
+huggingface_hub
+gunicorn

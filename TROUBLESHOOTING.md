@@ -31,5 +31,20 @@ Paying would work, but it would turn a free portfolio demo into a monthly cost, 
 - Free tiers have limits. A production system needs a plan for what happens when they run out, and the app should never show users a raw error.
 - Depending on a hosted API adds a failure point. Running a small model locally is cheaper but costs memory, so there is a trade-off.
 
-## Status
-In progress. I'll update this file with the result once the fix is deployed.
+## Result (30 Dec 2026)
+**Status: Fixed, with a few improvements still to do.**
+
+- **Embeddings:** I replaced Hugging Face's hosted embedding API with FastEmbed, which runs the same all-MiniLM-L6-v2 model inside my own app. It costs no credits and doesn't need PyTorch.
+- **Checking it was safe:** I embedded the first chunk of my notes with FastEmbed and compared it to the vector I had already saved, using cosine similarity. The score was 1.0, meaning the vectors are identical, so my saved `embeddings.npy` stays valid and retrieval is unchanged.
+- **Answers:** I switched answer generation from Hugging Face (Qwen 2.5 7B) to Groq's free tier (`openai/gpt-oss-20b`). This meant changing the client, the call (`client.chat.completions.create`) and the model name, and storing a new `GROQ_API_KEY` in Render's environment variables.
+- **Deploy:** The new version went live on Render's 512MB free tier without running out of memory, and I removed the unused `HF_TOKEN`.
+- **Live test:** I asked the live site two different questions ("what is a tensor", "what is a vector") and both returned grounded answers.
+- **Security:** I noticed an API key in one of my screenshots, so I deleted it and created a new one right away.
+
+## Still to do
+- Add `try/except` around the Groq call in `app.py`, so failures return a friendly message. The frontend already shows one if the server errors.
+- Tell the model in the prompt to answer only from my notes. One answer drifted into general knowledge.
+- Render formatting (bold, lists) properly instead of showing raw `**` symbols.
+
+## Trade-off
+Groq's free tier has a daily request limit (roughly 100 a day), so this suits a demo, not heavy traffic.

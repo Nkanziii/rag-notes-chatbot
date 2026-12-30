@@ -1,13 +1,16 @@
 from flask import Flask, request, render_template
 from utils import find_best_chunk
-from huggingface_hub import InferenceClient
 import json
 import numpy as np
 import os
+from fastembed import TextEmbedding
+from groq import Groq
 
-hf_token = os.environ["HF_TOKEN"]
+model = TextEmbedding("sentence-transformers/all-MiniLM-L6-v2")
 
-client = InferenceClient(token=hf_token)
+hf_token = os.environ["GROQ_API_KEY"]
+
+client = Groq(api_key=os.environ["GROQ_API_KEY"])
 
 with open("demo_data/chunks.json", "r") as f:
     all_chunks = json.load(f)
@@ -24,16 +27,16 @@ def home():
 def ask():
     question = request.args.get("question")
 
-    question_embedding = client.feature_extraction(question, model="sentence-transformers/all-MiniLM-L6-v2")
+    question_embedding = list(model.embed([question]))[0]
 
     best_chunk = find_best_chunk(question_embedding, all_chunks, embeddings)
 
     prompt = f"Using this information: {best_chunk['text']}\nAnswer this question: {question}"
 
 
-    response = client.chat_completion(
+    response = client.chat.completions.create(
     messages=[{"role": "user", "content" : prompt}],
-    model="Qwen/Qwen2.5-7B-Instruct"
+    model="openai/gpt-oss-20b"
     )
 
     answer = response.choices[0].message.content

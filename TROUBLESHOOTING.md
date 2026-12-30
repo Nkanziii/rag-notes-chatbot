@@ -1,21 +1,21 @@
 # Troubleshooting log: RAG notes Chatbot goes down (29 DEC 2026)
 
-## What Happend
-My live chatbot (https://rag-notes-chatbot.onrender.com) stopped answering questions. The page loadeed fine, but pressing Ask showed a raw "500 Infernal Server Error" page instead of an answer.
+## What happened
+My live chatbot (https://rag-notes-chatbot.onrender.com) stopped answering questions. The page loaded fine, but pressing Ask showed a raw "500 Internal Server Error" page instead of an answer.
 
 ## How I investigated
-1. The page itself loaded, so I knew Render was running my app and the problem was inside the '/ask' route.
-2. I opened the Application logs in Render and fount the real error:
-   `401 Payment Required` from the Hugging Face embedding endpoint.
+1. The page itself loaded, so I knew Render was running my app and the problem was inside the `/ask` route.
+2. I opened the Application Logs in Render and found the real error:
+   `402 Payment Required` from the Hugging Face embedding endpoint.
 3. My first guess was that my Hugging Face token had expired, because I might have set a 3-month limit on it. The log disproved that. An expired token returns 401. A 402 means the token is valid, but the free monthly allowance for hosted models is used up.
-4. I realised that when created a project I have to consider the cost effectiveness and the longevity of the project itself, in my previous attemp it was a temporary quick project, I want to imporve it.
+4. I realised that when creating a project I have to consider the cost effectiveness and the longevity of the project itself, in my previous attempt it was a temporary quick project, I want to improve it.
 
 ## Root cause
 My app depended on Hugging Face's hosted Inference API for two steps:
-- embedding the user's question (all_MiniLM-L6-v2)
+- embedding the user's question (all-MiniLM-L6-v2)
 - generating the answer (Qwen 2.5 7B Instruct)
   
-Both calls spend a small amount of a free monthly credit allowance. Once that ran out, the first call failed and the whole request crashed.I also had no error handling, so visitors saw a raw server error page.
+Both calls spend a small amount of a free monthly credit allowance. Once that ran out, the first call failed and the whole request crashed. I also had no error handling, so visitors saw a raw server error page.
 
 ## Why not just pay?
 Paying would work, but it would turn a free portfolio demo into a monthly cost, and a demo with open access could get more expensive over time. I wanted something that stays free and keeps running.

@@ -3,3 +3,7 @@ notes/
 __pycache__/
 *.pyc
 .env
+.DS_Store
+/chunks.json
+/embeddings.npy
+test_embed.py

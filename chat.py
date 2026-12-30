@@ -1,4 +1,4 @@
-from sentence_transformers import SentenceTransformer
+from fastembed import TextEmbedding
 from utils import find_best_chunk
 import json 
 import numpy as np
@@ -14,7 +14,7 @@ user_folder = f"data/{user_id}"
 os.makedirs(user_folder, exist_ok=True)
 
 
-model = SentenceTransformer("all-MiniLM-L6-v2")
+model = TextEmbedding("sentence-transformers/all-MiniLM-L6-v2")
 
 with open(user_folder + "/chunks.json", "r") as f:
     all_chunks = json.load(f)
@@ -23,7 +23,9 @@ embeddings = np.load(user_folder + "/embeddings.npy")
 
 question = input("Ask a question")
 
-best_chunk = find_best_chunk(question, model, all_chunks, embeddings)
+question_embedding = list(model.embed([question]))[0]
+
+best_chunk = find_best_chunk(question_embedding, all_chunks, embeddings)
 
 prompt = f"Using this information: {best_chunk['text']}\nAnswer this question: {question}"
 

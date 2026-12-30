@@ -17,10 +17,18 @@ document.getElementById("ask-button").addEventListener("click", function() {
     
     document.getElementById("answer-output").innerText = "Thinking..."
 
-    fetch("/ask?question=" + question)
-        .then(response => response.text())
+    fetch("/ask?question=" + encodeURIComponent(question))
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Server error");
+            }
+            return response.text();
+        })
         .then(answer => {
             document.getElementById("answer-output").innerText = answer;
+        })
+        .catch(() => {
+            document.getElementById("answer-output").innerText = "Sorry, the demo is resting right now. Please try again later.";
         });
 });
         </script>

@@ -3,3 +3,5 @@ pypdf
 numpy
 huggingface_hub
 gunicorn
+fastembed
+groq

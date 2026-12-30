@@ -8,8 +8,6 @@ from groq import Groq
 
 model = TextEmbedding("sentence-transformers/all-MiniLM-L6-v2")
 
-hf_token = os.environ["GROQ_API_KEY"]
-
 client = Groq(api_key=os.environ["GROQ_API_KEY"])
 
 with open("demo_data/chunks.json", "r") as f:
